@@ -1,0 +1,77 @@
+minimax:
+  api_key: "YOUR_API_KEY"
+  base_url: "https://api.minimax.chat/v1"
+  model: "MINIMAX-M2.7"
+  temperature: 0.7
+  max_tokens: 1024
+  timeout_seconds: 60
+  max_retries: 3
+  retry_backoff_seconds: 1.2
+
+runtime:
+  poll_interval_seconds: 2.0
+  screenshot_dir: "runtime/screenshots"
+  hash_threshold: 4
+  startup_wait_seconds: 2.0
+  is_test: true
+
+delays:
+  before_click_range: [0.5, 1.5]
+  before_paste_range: [0.5, 2.0]
+  before_send_range: [0.5, 1.5]
+  between_messages_range: [1.5, 6.0]
+
+decision:
+  reply_probability_by_unanswered:
+    1: 0.75
+    2: 0.80
+    3: 0.85
+    4: 0.90
+    5: 1.00
+  reply_count_distribution:
+    1: 0.60
+    2: 0.25
+    3: 0.10
+    4: 0.04
+    5: 0.01
+  max_unanswered: 5
+
+rag:
+  enabled: true
+  pdf_dir: "knowledge/pdf"
+  markdown_dir: "knowledge/markdown"
+  persist_dir: "runtime/chroma"
+  collection_name: "chat_knowledge"
+  top_k: 4
+  chunk_size: 700
+  chunk_overlap: 120
+  embedding_model_id: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  embedding_model_dir: "runtime/models/paraphrase-multilingual-MiniLM-L12-v2"
+  allow_online_download: false
+
+ocr:
+  enabled: true
+  min_confidence: 0.45
+  min_text_length: 1
+  line_join_max_gap: 32
+  noise_keywords: ["发送", "输入", "聊天信息", "在线", "语音", "视频", "更多"]
+  debug_output: true
+  llm_echo_check_enabled: true
+  llm_echo_check_max_recent: 8
+  llm_echo_check_min_len: 2
+
+logging:
+  level: "INFO"
+  path: "runtime/logs/app.log"
+  max_entries: 2000
+
+hotkey:
+  emergency_stop: "f12"
+  calibrate_input_box: "f1"
+  calibrate_send_button: "f2"
+  calibrate_chat_top_left: "f3"
+  calibrate_chat_bottom_right: "f4"
+
+profile:
+  dir: "runtime/profiles"
+  summary_file_ext: ".md"
