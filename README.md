@@ -1,4 +1,4 @@
-# Automated Chat Agent (MiniMax + OCR + RAG)
+# 灵聊自动应答中台（LingChat Auto Agent） (MiniMax + OCR + RAG)
 
 一个基于 Python 的自动化聊天代理项目：
 - 通过屏幕自动化 + OCR 读取聊天窗口内容
